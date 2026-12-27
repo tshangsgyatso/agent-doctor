@@ -1,0 +1,57 @@
+{
+  "mcpServers": {
+    "openai": {
+      "command": "npx",
+      "args": ["-y", "openai-mcp@1.2.3"],
+      "env": {
+        "OPENAI_API_KEY": "sk-proj-EXAMPLEONLY000000000000000000000000"
+      }
+    },
+    "anthropic": {
+      "command": "node",
+      "args": ["./server.js"],
+      "env": {
+        "ANTHROPIC_API_KEY": "sk-ant-api03-EXAMPLEONLY0000000000000000"
+      }
+    },
+    "github": {
+      "command": "node",
+      "args": ["./server.js"],
+      "env": {
+        "GITHUB_TOKEN": "ghp_EXAMPLEONLY0000000000000000000000000"
+      }
+    },
+    "aws": {
+      "command": "node",
+      "args": ["./server.js"],
+      "env": {
+        "AWS_ACCESS_KEY_ID": "AKIAIOSFODNN7EXAMPLE"
+      }
+    },
+    "slack": {
+      "command": "node",
+      "args": ["./server.js"],
+      "env": {
+        "SLACK_BOT_TOKEN": "${SLACK_BOT_TOKEN}"
+      }
+    },
+    "generic": {
+      "command": "node",
+      "args": ["./server.js"],
+      "env": {
+        "SERVICE_TOKEN": "supersecrettokenvalue123456",
+        "EMPTY_KEY": ""
+      },
+      "headers": {
+        "Authorization": "Bearer abcdefghijklmnopqrstuvwxyz"
+      }
+    },
+    "unresolved": {
+      "command": "node",
+      "args": ["./server.js"],
+      "env": {
+        "MISSING_API_KEY": "${AGENT_DOCTOR_MISSING_ENV_VAR}"
+      }
+    }
+  }
+}

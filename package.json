@@ -1,0 +1,52 @@
+{
+  "name": "agent-doctor",
+  "version": "0.1.0",
+  "description": "One-command diagnostic CLI for MCP servers, Claude/Cursor/Codex configs, leaked secrets, and AI agent toolchains.",
+  "type": "module",
+  "bin": {
+    "agent-doctor": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "action.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && node --input-type=module -e \"import { chmodSync } from 'node:fs'; chmodSync('dist/cli.js', 0o755)\"",
+    "typecheck": "tsc -p tsconfig.build.json --noEmit && tsc -p tsconfig.test.json --noEmit",
+    "lint": "npm run typecheck",
+    "test": "npm run build && tsc -p tsconfig.test.json && node --test dist-test/*.test.js",
+    "prepublishOnly": "npm run typecheck && npm test"
+  },
+  "keywords": [
+    "mcp",
+    "cursor",
+    "claude",
+    "claude-code",
+    "codex",
+    "windsurf",
+    "cli",
+    "diagnostics",
+    "secrets",
+    "github-action",
+    "ai-agents"
+  ],
+  "author": "Gyatso Tshangs",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tshangsgyatso/agent-doctor.git"
+  },
+  "homepage": "https://github.com/tshangsgyatso/agent-doctor#readme",
+  "bugs": {
+    "url": "https://github.com/tshangsgyatso/agent-doctor/issues"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "typescript": "^5.7.2"
+  }
+}

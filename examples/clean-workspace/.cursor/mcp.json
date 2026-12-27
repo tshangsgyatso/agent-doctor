@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "local-node": {
+      "command": "node",
+      "args": ["./mcp-server.js"],
+      "env": {
+        "NODE_ENV": "production"
+      }
+    },
+    "local-http": {
+      "type": "http",
+      "url": "http://127.0.0.1:3845/mcp"
+    }
+  }
+}

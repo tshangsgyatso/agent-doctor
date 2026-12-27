@@ -1,0 +1,75 @@
+name: agent-doctor
+description: Diagnose MCP servers, agent configs, leaked secrets, and toolchain issues.
+author: Gyatso Tshangs
+branding:
+  icon: activity
+  color: red
+inputs:
+  directory:
+    description: Workspace directory to scan
+    required: false
+    default: "."
+  config:
+    description: Optional path to a specific config file
+    required: false
+    default: ""
+  format:
+    description: Output format (pretty, json, markdown, sarif)
+    required: false
+    default: pretty
+  strict:
+    description: Fail on warnings as well as errors
+    required: false
+    default: "false"
+  fix-hints:
+    description: Print copy-pasteable remediation hints
+    required: false
+    default: "true"
+  home:
+    description: Also scan user-level agent configs
+    required: false
+    default: "false"
+runs:
+  using: composite
+  steps:
+    - name: Run agent-doctor
+      shell: bash
+      env:
+        AGENT_DOCTOR_DIRECTORY: ${{ inputs.directory }}
+        AGENT_DOCTOR_CONFIG: ${{ inputs.config }}
+        AGENT_DOCTOR_FORMAT: ${{ inputs.format }}
+        AGENT_DOCTOR_STRICT: ${{ inputs.strict }}
+        AGENT_DOCTOR_FIX_HINTS: ${{ inputs.fix-hints }}
+        AGENT_DOCTOR_HOME: ${{ inputs.home }}
+      run: |
+        set -euo pipefail
+        args=()
+        if [[ -n "${AGENT_DOCTOR_CONFIG}" ]]; then
+          args+=(--config "${AGENT_DOCTOR_CONFIG}")
+        else
+          args+=("${AGENT_DOCTOR_DIRECTORY}")
+        fi
+        args+=(--format "${AGENT_DOCTOR_FORMAT}")
+        if [[ "${AGENT_DOCTOR_STRICT}" == "true" ]]; then
+          args+=(--strict)
+        fi
+        if [[ "${AGENT_DOCTOR_FIX_HINTS}" == "true" ]]; then
+          args+=(--fix-hints)
+        fi
+        if [[ "${AGENT_DOCTOR_HOME}" == "true" ]]; then
+          args+=(--home)
+        fi
+        if [[ "${AGENT_DOCTOR_FORMAT}" == "pretty" ]]; then
+          args+=(--no-color)
+        fi
+
+        set +e
+        node "${GITHUB_ACTION_PATH}/dist/cli.js" "${args[@]}" | tee agent-doctor-report.txt
+        status=${PIPESTATUS[0]}
+        set -e
+
+        if [[ -n "${GITHUB_STEP_SUMMARY:-}" ]]; then
+          node "${GITHUB_ACTION_PATH}/dist/cli.js" "${args[@]}" --format markdown --fix-hints >> "${GITHUB_STEP_SUMMARY}" || true
+        fi
+
+        exit "${status}"

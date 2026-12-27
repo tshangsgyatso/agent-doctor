@@ -1,0 +1,5 @@
+model = "gpt-5"
+
+[mcp_servers.local]
+command = "node"
+args = ["./mcp-server.js"]
