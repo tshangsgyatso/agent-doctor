@@ -1,11 +1,15 @@
 # agent-doctor
 
+[![Release](https://img.shields.io/github/v/release/tshangsgyatso/agent-doctor)](https://github.com/tshangsgyatso/agent-doctor/releases/latest)
+[![CI](https://github.com/tshangsgyatso/agent-doctor/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/tshangsgyatso/agent-doctor/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 One command to diagnose broken MCP configs, agent instruction files, leaked secrets, and toolchain traps.
 
 `agent-doctor` is a zero-dependency CLI and GitHub Action for teams running Cursor, Claude Desktop, Claude Code, Codex, and Windsurf. Point it at a repo and it reports syntax errors, missing binaries, insecure remote transports, hardcoded API keys, unpinned `npx`/`uvx` launches, and context-file hygiene — with a deterministic health score from 0 to 100.
 
 ```bash
-npx agent-doctor
+npx github:tshangsgyatso/agent-doctor
 ```
 
 ## Why it exists
@@ -18,24 +22,26 @@ Agent configs fail in quiet ways: a trailing comma that one client accepts and a
 
 ```bash
 # Scan the current workspace
-npx agent-doctor
+npx github:tshangsgyatso/agent-doctor
 
 # Scan a specific directory and print remediation hints
-npx agent-doctor ./my-repo --fix-hints
+npx github:tshangsgyatso/agent-doctor ./my-repo --fix-hints
 
 # Inspect one file
-npx agent-doctor --config .cursor/mcp.json
+npx github:tshangsgyatso/agent-doctor --config .cursor/mcp.json
 
 # Also include user-level Cursor / Claude / Codex / Windsurf configs
-npx agent-doctor --home
+npx github:tshangsgyatso/agent-doctor --home
 
 # Machine-readable output
-npx agent-doctor --format json
-npx agent-doctor --format sarif > agent-doctor.sarif
-npx agent-doctor --format markdown --fix-hints
+npx github:tshangsgyatso/agent-doctor --format json
+npx github:tshangsgyatso/agent-doctor --format sarif > agent-doctor.sarif
+npx github:tshangsgyatso/agent-doctor --format markdown --fix-hints
 ```
 
 Requires Node.js 20 or newer. No runtime dependencies.
+
+agent-doctor is not published to npm. The `agent-doctor` name on npm belongs to a different project, so install straight from GitHub with `npx github:tshangsgyatso/agent-doctor`, or clone the repo and run `node dist/cli.js`.
 
 ### Sample terminal output
 
@@ -173,6 +179,13 @@ npm test
 ```
 
 Tests use Node’s built-in `node:test` runner.
+
+## More from Gyatso Tshangs
+
+- [skill-preflight](https://github.com/tshangsgyatso/skill-preflight) — pre-install security inspection for AI Agent Skills, with a 0–100 score and file:line findings ([web inspector](https://skill-preflight.apps.grok.bot))
+- [Interaction Patterns](https://interaction-patterns.apps.grok.bot) — 12 interactive post-chat AI UX patterns with copyable React, TypeScript, and Tailwind code
+- [Agent Rewind](https://agent-rewind.apps.grok.bot) — replay an AI agent trace, approve or reject steps, rewind and compare Branch A/B forks
+- [Knowly Type](https://knowlytype.com) — AI voice input for iOS, macOS, and Windows
 
 ## License
 
