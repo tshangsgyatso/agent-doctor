@@ -1,0 +1,1 @@
+{"version":3,"file":"jsonc.d.ts","sourceRoot":"","sources":["../../src/parse/jsonc.ts"],"names":[],"mappings":"AAAA,OAAO,KAAK,EAAgB,WAAW,EAAE,SAAS,EAAE,MAAM,aAAa,CAAC;AAqRxE,wBAAgB,UAAU,CAAC,IAAI,EAAE,MAAM,GAAG,WAAW,CAkBpD;AAED,wBAAgB,WAAW,CAAC,SAAS,EAAE,GAAG,CAAC,MAAM,EAAE,SAAS,CAAC,EAAE,IAAI,EAAE,MAAM,GAAG,SAAS,GAAG,SAAS,CAElG"}

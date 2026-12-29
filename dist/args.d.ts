@@ -1,0 +1,6 @@
+import type { CliOptions } from "./types.js";
+export declare class UsageError extends Error {
+}
+export declare function parseArgs(argv: string[]): CliOptions;
+export declare const HELP_TEXT = "agent-doctor \u2014 diagnose MCP servers, agent configs, leaked secrets, and toolchain issues\n\nUsage:\n  agent-doctor [dir] [options]\n  agent-doctor --config <path> [options]\n  agent-doctor --home [options]\n\nOptions:\n  --config <path>              Inspect a specific config file\n  --home                       Also scan user-level Cursor/Claude/Codex/Windsurf configs\n  --format <pretty|json|markdown|sarif>\n                               Output format (default: pretty)\n  --strict                     Exit 1 on warnings as well as errors\n  --fix-hints                  Print copy-pasteable remediation hints\n  --no-color                   Disable ANSI colors\n  -h, --help                   Show this help\n  -v, --version                Show version\n\nDiscovers:\n  .cursor/mcp.json, mcp.json, .mcp.json, claude_desktop_config.json,\n  CLAUDE.md, AGENTS.md, .cursorrules, .codex/config.toml\n\nExit codes:\n  0  no errors (warnings allowed unless --strict)\n  1  errors found (or warnings with --strict)\n  2  usage or runtime failure\n";
+//# sourceMappingURL=args.d.ts.map

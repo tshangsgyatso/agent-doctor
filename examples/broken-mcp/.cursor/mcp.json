@@ -1,0 +1,39 @@
+{
+  // Cursor-style JSONC is allowed, but this file still has real problems.
+  "mcpServers": {
+    "missing-entry": {
+      "args": "--stdio"
+    },
+    "ghost-bin": {
+      "command": "definitely-not-a-real-mcp-binary",
+      "args": ["--serve"]
+    },
+    "remote-http": {
+      "type": "sse",
+      "url": "http://mcp.example.com/sse"
+    },
+    "bad-url": {
+      "url": "not a url"
+    },
+    "filesystem": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "/"]
+    },
+    "python-fetch": {
+      "command": "uvx",
+      "args": ["mcp-server-fetch"]
+    },
+    "unsafe": {
+      "command": "node",
+      "args": ["./server.js", "--dangerously-skip-permissions"]
+    },
+    "dup": {
+      "command": "node",
+      "args": ["./one.js"]
+    },
+    "dup": {
+      "command": "node",
+      "args": ["./two.js"]
+    },
+  }
+}
